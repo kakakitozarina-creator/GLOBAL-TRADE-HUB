@@ -1,0 +1,422 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0756b8">
+<title>GLOBAL TRADE HUB</title>
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f6fa;color:#202b3c}
+header{background:#0756b8;color:white;padding:17px 15px}
+.brand{font-size:25px;font-weight:bold}
+.tagline{font-size:12px;margin-top:5px}
+nav{display:flex;gap:9px;overflow-x:auto;padding:12px;background:white}
+button{border:0;border-radius:7px;padding:11px 15px;cursor:pointer;font-weight:bold}
+nav button{background:#edf3fc;color:#0756b8;white-space:nowrap}
+main{padding:15px;max-width:1100px;margin:auto}
+.hero{background:linear-gradient(120deg,#0756b8,#1597df);padding:27px 20px;border-radius:13px;color:white;margin-bottom:18px}
+.hero h1{font-size:27px;margin:0 0 10px}
+.hero p{line-height:1.5}
+.search{display:flex;gap:7px;margin:17px 0}
+input,select,textarea{width:100%;padding:13px;border:1px solid #d5dce7;border-radius:7px;font-size:15px;margin:7px 0}
+.primary{background:#0756b8;color:white}
+.secondary{background:#e7effc;color:#0756b8}
+.section-title{font-size:20px;margin:22px 0 12px}
+.categories{display:flex;gap:8px;flex-wrap:wrap}
+.categories button{background:white;border:1px solid #dce3ee}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:12px}
+.card{background:white;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px #0000000d}
+.card img{width:100%;height:145px;object-fit:cover;background:#edf1f6}
+.card-content{padding:11px}
+.card h3{font-size:15px;margin:3px 0 8px}
+.price{color:#0756b8;font-size:18px;font-weight:bold}
+.muted{font-size:12px;color:#778397}
+.panel{background:white;padding:17px;border-radius:11px;margin:15px 0}
+.panel h2{margin-top:0}
+.hidden{display:none!important}
+.actions{display:flex;gap:7px;flex-wrap:wrap}
+.actions button{flex:1}
+footer{text-align:center;padding:25px;color:#778397;font-size:12px}
+.empty{text-align:center;padding:25px;color:#778397}
+label{font-weight:bold;font-size:14px}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="brand">GLOBAL TRADE HUB</div>
+ <div class="tagline">Your Global Marketplace | Worldwide Business</div>
+</header>
+
+<nav>
+ <button onclick="showPage('home')">Início</button>
+ <button onclick="showPage('products')">Produtos</button>
+ <button onclick="showPage('seller')">Vender</button>
+ <button onclick="showPage('cart')">Carrinho (<span id="cartCount">0</span>)</button>
+ <button onclick="showPage('account')">Minha conta</button>
+</nav>
+
+<main>
+
+<section id="home">
+ <div class="hero">
+  <h1>Compre e venda em todo o mundo!</h1>
+  <p>Descubra produtos, encontre fornecedores e desenvolva o seu negócio com o GLOBAL TRADE HUB.</p>
+  <button style="background:white;color:#0756b8" onclick="showPage('products')">Explorar produtos</button>
+  <button style="background:#ffca28;color:#202b3c" onclick="showPage('seller')">Começar a vender</button>
+ </div>
+
+ <div class="search">
+  <input id="homeSearch" placeholder="O que estás à procura?">
+  <button class="primary" onclick="searchProducts()">Pesquisar</button>
+ </div>
+
+ <h2 class="section-title">Categorias</h2>
+ <div class="categories">
+  <button onclick="filterCategory('Eletrónica')">Eletrónica</button>
+  <button onclick="filterCategory('Moda')">Moda</button>
+  <button onclick="filterCategory('Casa')">Casa</button>
+  <button onclick="filterCategory('Veículos')">Veículos</button>
+  <button onclick="filterCategory('Alimentos')">Alimentos</button>
+  <button onclick="filterCategory('Outros')">Outros</button>
+ </div>
+
+ <h2 class="section-title">Produtos disponíveis</h2>
+ <div class="grid" id="homeProducts"></div>
+</section>
+
+<section id="products" class="hidden">
+ <h2 class="section-title">Explorar produtos</h2>
+ <input id="productSearch" placeholder="Pesquisar produtos..." oninput="renderProducts()">
+ <select id="categoryFilter" onchange="renderProducts()">
+  <option value="">Todas as categorias</option>
+  <option>Eletrónica</option>
+  <option>Moda</option>
+  <option>Casa</option>
+  <option>Veículos</option>
+  <option>Alimentos</option>
+  <option>Outros</option>
+ </select>
+ <div class="grid" id="allProducts"></div>
+</section>
+
+<section id="seller" class="hidden">
+ <div class="panel">
+  <h2>Área do vendedor</h2>
+  <p>Publica os teus produtos no GLOBAL TRADE HUB.</p>
+  <div id="sellerWarning"></div>
+
+  <form id="productForm">
+   <label>Nome do produto</label>
+   <input id="productName" required placeholder="Ex: Smartphone Samsung">
+
+   <label>Preço</label>
+   <input id="productPrice" type="number" min="0.01" step="0.01" required placeholder="Ex: 150">
+
+   <label>Moeda</label>
+   <select id="productCurrency">
+    <option>USD</option>
+    <option>MZN</option>
+    <option>EUR</option>
+    <option>ZAR</option>
+    <option>GBP</option>
+   </select>
+
+   <label>Categoria</label>
+   <select id="productCategory" required>
+    <option value="">Escolher categoria</option>
+    <option>Eletrónica</option>
+    <option>Moda</option>
+    <option>Casa</option>
+    <option>Veículos</option>
+    <option>Alimentos</option>
+    <option>Outros</option>
+   </select>
+
+   <label>País</label>
+   <input id="productCountry" required placeholder="Ex: Moçambique">
+
+   <label>Descrição</label>
+   <textarea id="productDescription" required placeholder="Descreve o produto..."></textarea>
+
+   <label>Fotografias (máximo 5)</label>
+   <input id="productImages" type="file" accept="image/*" multiple required>
+   <div id="imagePreview" class="grid"></div>
+
+   <button class="primary" type="submit" style="width:100%">PUBLICAR PRODUTO</button>
+  </form>
+ </div>
+</section>
+
+<section id="account" class="hidden">
+ <div class="panel">
+  <h2>Minha conta</h2>
+  <div id="accountStatus">Cria uma conta ou inicia sessão.</div>
+
+  <form id="registerForm">
+   <h3>Criar conta</h3>
+   <input id="regName" required placeholder="Nome completo">
+   <input id="regEmail" type="email" required placeholder="Email">
+   <input id="regPassword" type="password" minlength="6" required placeholder="Palavra-passe (mínimo 6 caracteres)">
+   <select id="regType">
+    <option value="buyer">Comprador</option>
+    <option value="seller">Vendedor</option>
+   </select>
+   <button class="primary" style="width:100%">CRIAR CONTA</button>
+  </form>
+
+  <hr>
+  <form id="loginForm">
+   <h3>Iniciar sessão</h3>
+   <input id="loginEmail" type="email" required placeholder="Email">
+   <input id="loginPassword" type="password" required placeholder="Palavra-passe">
+   <button class="primary" style="width:100%">ENTRAR</button>
+  </form>
+  <button class="secondary" onclick="logout()">Terminar sessão</button>
+ </div>
+</section>
+
+<section id="cart" class="hidden">
+ <h2 class="section-title">Meu carrinho</h2>
+ <div id="cartItems"></div>
+ <h3 id="cartTotal">Total: 0</h3>
+ <p class="muted">Esta versão é uma demonstração. Ainda não processa pagamentos reais.</p>
+</section>
+
+<section id="detail" class="hidden">
+ <div id="detailContent"></div>
+</section>
+
+</main>
+
+<footer>
+ GLOBAL TRADE HUB © 2026<br>
+ Global Marketplace | Connecting Businesses Worldwide
+</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+
+let products = JSON.parse(localStorage.getItem('gth_products') || '[]');
+let users = JSON.parse(localStorage.getItem('gth_users') || '[]');
+let currentUser = JSON.parse(sessionStorage.getItem('gth_user') || 'null');
+let cart = JSON.parse(localStorage.getItem('gth_cart') || '[]');
+let selectedImages = [];
+
+function save(){
+ localStorage.setItem('gth_products',JSON.stringify(products));
+ localStorage.setItem('gth_users',JSON.stringify(users));
+ localStorage.setItem('gth_cart',JSON.stringify(cart));
+}
+
+function showPage(page){
+ document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));
+ $(page).classList.remove('hidden');
+ if(page==='products')renderProducts();
+ if(page==='home')renderHome();
+ if(page==='cart')renderCart();
+ if(page==='account')updateAccount();
+ if(page==='seller'){
+  $('sellerWarning').textContent=currentUser?'Conta ativa: '+currentUser.name:'Cria uma conta para publicar produtos.';
+ }
+ window.scrollTo(0,0);
+}
+
+function card(p){
+ return `<article class="card">
+ <img src="${p.images[0]}" alt="${escapeHTML(p.name)}">
+ <div class="card-content">
+ <h3>${escapeHTML(p.name)}</h3>
+ <div class="price">${p.currency} ${Number(p.price).toLocaleString()}</div>
+ <p class="muted">${escapeHTML(p.country)} · ${escapeHTML(p.category)}</p>
+ <button class="primary" style="width:100%" onclick="viewProduct('${p.id}')">Ver produto</button>
+ </div></article>`;
+}
+
+function escapeHTML(s){
+ return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function renderHome(){
+ $('homeProducts').innerHTML=products.length?products.slice(0,8).map(card).join(''):'<div class="empty">Ainda não existem produtos publicados.</div>';
+}
+
+function renderProducts(){
+ let q=$('productSearch').value.toLowerCase();
+ let cat=$('categoryFilter').value;
+ let list=products.filter(p=>p.name.toLowerCase().includes(q)&&(!cat||p.category===cat));
+ $('allProducts').innerHTML=list.length?list.map(card).join(''):'<div class="empty">Nenhum produto encontrado.</div>';
+}
+
+function searchProducts(){
+ $('productSearch').value=$('homeSearch').value;
+ showPage('products');
+ renderProducts();
+}
+
+function filterCategory(cat){
+ showPage('products');
+ $('categoryFilter').value=cat;
+ renderProducts();
+}
+
+function viewProduct(id){
+ let p=products.find(x=>x.id===id);
+ if(!p)return;
+ showPage('detail');
+ $('detailContent').innerHTML=`
+ <div class="panel">
+ <h2>${escapeHTML(p.name)}</h2>
+ <img src="${p.images[0]}" style="width:100%;max-height:350px;object-fit:contain">
+ <div class="price">${p.currency} ${p.price}</div>
+ <p>${escapeHTML(p.description)}</p>
+ <p>Categoria: ${escapeHTML(p.category)}</p>
+ <p>País: ${escapeHTML(p.country)}</p>
+ <p>Vendedor: ${escapeHTML(p.seller)}</p>
+ <div class="actions">
+ <button class="primary" onclick="addCart('${p.id}')">Adicionar ao carrinho</button>
+ <button class="secondary" onclick="showPage('products')">Voltar</button>
+ </div></div>`;
+}
+
+$('productImages').addEventListener('change',async function(){
+ const files=Array.from(this.files);
+ selectedImages=[];
+ $('imagePreview').innerHTML='';
+ if(files.length>5){
+  alert('Escolhe no máximo 5 fotografias.');
+  this.value='';
+  return;
+ }
+ if(files.some(f=>!f.type.startsWith('image/')||f.size>1500000)){
+  alert('Cada fotografia deve ser uma imagem com até 1,5 MB.');
+  this.value='';
+  return;
+ }
+ for(const file of files){
+  const data=await new Promise((resolve,reject)=>{
+   const reader=new FileReader();
+   reader.onload=()=>resolve(reader.result);
+   reader.onerror=reject;
+   reader.readAsDataURL(file);
+  });
+  selectedImages.push(data);
+  const img=document.createElement('img');
+  img.src=data;
+  img.style='width:100%;height:90px;object-fit:cover;border-radius:7px';
+  $('imagePreview').appendChild(img);
+ }
+});
+
+$('productForm').addEventListener('submit',function(e){
+ e.preventDefault();
+ if(!currentUser){alert('Primeiro cria uma conta ou inicia sessão.');showPage('account');return;}
+ if(selectedImages.length===0){alert('Adiciona pelo menos uma fotografia.');return;}
+
+ const p={
+  id:Date.now().toString(),
+  name:$('productName').value.trim(),
+  price:Number($('productPrice').value),
+  currency:$('productCurrency').value,
+  category:$('productCategory').value,
+  country:$('productCountry').value.trim(),
+  description:$('productDescription').value.trim(),
+  images:selectedImages,
+  seller:currentUser.name,
+  sellerEmail:currentUser.email
+ };
+
+ products.unshift(p);
+ save();
+ this.reset();
+ selectedImages=[];
+ $('imagePreview').innerHTML='';
+ alert('Produto publicado com sucesso neste dispositivo!');
+ renderHome();
+ showPage('products');
+});
+
+$('registerForm').addEventListener('submit',function(e){
+ e.preventDefault();
+ const name=$('regName').value.trim();
+ const email=$('regEmail').value.trim().toLowerCase();
+ const password=$('regPassword').value;
+ if(users.some(u=>u.email===email)){alert('Este email já está registado.');return;}
+ const user={name,email,password,type:$('regType').value};
+ users.push(user);
+ save();
+ currentUser={name,email,type:user.type};
+ sessionStorage.setItem('gth_user',JSON.stringify(currentUser));
+ alert('Conta criada com sucesso!');
+ this.reset();
+ updateAccount();
+});
+
+$('loginForm').addEventListener('submit',function(e){
+ e.preventDefault();
+ const email=$('loginEmail').value.trim().toLowerCase();
+ const password=$('loginPassword').value;
+ const user=users.find(u=>u.email===email&&u.password===password);
+ if(!user){alert('Email ou palavra-passe incorretos.');return;}
+ currentUser={name:user.name,email:user.email,type:user.type};
+ sessionStorage.setItem('gth_user',JSON.stringify(currentUser));
+ alert('Bem-vindo ao GLOBAL TRADE HUB!');
+ updateAccount();
+});
+
+function logout(){
+ currentUser=null;
+ sessionStorage.removeItem('gth_user');
+ updateAccount();
+ alert('Sessão terminada.');
+}
+
+function updateAccount(){
+ $('accountStatus').innerHTML=currentUser?
+ '<p>Conta ativa: <b>'+escapeHTML(currentUser.name)+'</b></p><p>Tipo: '+escapeHTML(currentUser.type)+'</p>':
+ 'Não tens sessão iniciada.';
+}
+
+function addCart(id){
+ cart.push(id);
+ save();
+ updateCartCount();
+ alert('Produto adicionado ao carrinho!');
+}
+
+function updateCartCount(){
+ $('cartCount').textContent=cart.length;
+}
+
+function renderCart(){
+ let items=cart.map(id=>products.find(p=>p.id===id)).filter(Boolean);
+ $('cartItems').innerHTML=items.length?items.map(p=>`
+ <div class="panel">
+ <b>${escapeHTML(p.name)}</b>
+ <p class="price">${p.currency} ${p.price}</p>
+ <button class="secondary" onclick="removeCart('${p.id}')">Remover</button>
+ </div>`).join(''):'<div class="empty">O carrinho está vazio.</div>';
+ let total=items.reduce((s,p)=>s+Number(p.price),0);
+ $('cartTotal').textContent='Total: '+total.toFixed(2);
+}
+
+function removeCart(id){
+ let index=cart.indexOf(id);
+ if(index>=0)cart.splice(index,1);
+ save();
+ updateCartCount();
+ renderCart();
+}
+
+renderHome();
+updateCartCount();
+updateAccount();
+</script>
+
+</body>
+  </html>
+  
